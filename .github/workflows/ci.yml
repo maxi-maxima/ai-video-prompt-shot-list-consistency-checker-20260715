@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m py_compile src/ai_video_prompt_shot_list_consistency_checker.py tests/self_check.py
+      - run: python tests/self_check.py
+      - run: python src/ai_video_prompt_shot_list_consistency_checker.py examples/shotlist.md || test $? -eq 1
